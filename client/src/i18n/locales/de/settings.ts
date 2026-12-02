@@ -317,4 +317,14 @@ export const settings: Record<keyof typeof nl, string> = {
   autoBackupEmpty: 'Noch keine Server-Backups vorhanden.',
   autoBackupRestoreBtn: 'Wiederherstellen',
   autoBackupConfirmDelete: 'Möchtest du das Server-Backup "{file}" wirklich löschen?',
+
+  // UI Design switcher
+  uiDesignTitle: 'Oberflächenstil (Gesamte App)',
+  uiDesignHint: 'Wähle zwischen dem klassischen Karten-Design oder dem flachen Precision Cockpit ohne Schatten.',
+  uiDesignClassicTitle: 'Standard (Classic Cards)',
+  uiDesignClassicDesc: 'Abgerundete Karten, weiche Schatten und Farbakzente.',
+  uiDesignPrecisionTitle: 'Precision Cockpit',
+  uiDesignPrecisionDesc: 'Klare 1px-Linien, straffe Ecken, keine Schatten und Tabellenziffern.',
+  uiDesignActiveBadge: 'Aktiv',
+  uiDesignSaveFailed: 'Oberflächenstil konnte nicht gespeichert werden',
 };

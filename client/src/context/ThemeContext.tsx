@@ -3,6 +3,7 @@ import type { TranslationKey } from '../i18n/translations.js';
 
 export type Theme = 'dark' | 'light' | 'system';
 export type AccentColor = 'indigo' | 'sky' | 'emerald' | 'amber' | 'rose' | 'violet';
+export type UiDesign = 'classic' | 'precision';
 
 export interface AccentColorOption {
   id: AccentColor;
@@ -37,6 +38,8 @@ interface ThemeContextType {
   isDark: boolean;
   accentColor: AccentColor;
   setAccentColor: (color: AccentColor) => void;
+  uiDesign: UiDesign;
+  setUiDesign: (design: UiDesign) => void;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
@@ -56,6 +59,11 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       return saved;
     }
     return 'indigo';
+  });
+
+  const [uiDesign, setUiDesignState] = useState<UiDesign>(() => {
+    const saved = localStorage.getItem('vv_ui_design') as UiDesign;
+    return saved === 'precision' ? 'precision' : 'classic';
   });
 
   const [isDark, setIsDark] = useState<boolean>(true);
@@ -96,6 +104,22 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     localStorage.setItem('vv_accent', accentColor);
   }, [accentColor]);
 
+  useEffect(() => {
+    document.documentElement.setAttribute('data-ui', uiDesign);
+    localStorage.setItem('vv_ui_design', uiDesign);
+  }, [uiDesign]);
+
+  useEffect(() => {
+    fetch('/api/settings/ui-design')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.uiDesign === 'precision' || data?.uiDesign === 'classic') {
+          setUiDesignState(data.uiDesign);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
   const setTheme = (newTheme: Theme) => {
     setThemeState(newTheme);
   };
@@ -104,8 +128,12 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setAccentColorState(newAccent);
   };
 
+  const setUiDesign = (design: UiDesign) => {
+    setUiDesignState(design);
+  };
+
   return (
-    <ThemeContext.Provider value={{ theme, setTheme, isDark, accentColor, setAccentColor }}>
+    <ThemeContext.Provider value={{ theme, setTheme, isDark, accentColor, setAccentColor, uiDesign, setUiDesign }}>
       {children}
     </ThemeContext.Provider>
   );

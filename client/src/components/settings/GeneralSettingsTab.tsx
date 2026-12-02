@@ -23,6 +23,7 @@ import { useTheme, ACCENT_COLOR_OPTIONS, ACCENT_LABEL_KEYS } from '../../context
 import { useLanguage } from '../../context/LanguageContext.js';
 import { useModules, EnabledModules } from '../../context/ModuleContext.js';
 import { apiFetch } from '../../api/client.js';
+import { UiDesignSelectorCard } from './UiDesignSelectorCard.js';
 
 interface GeneralSettingsTabProps {
   health?: any;
@@ -92,6 +93,8 @@ export const GeneralSettingsTab: React.FC<GeneralSettingsTabProps> = ({
         </div>
 
         <div className="space-y-4 pt-1">
+          <UiDesignSelectorCard />
+
           {/* Theme Selector */}
           <div className="space-y-2.5 p-4 rounded-xl bg-slate-50 dark:bg-slate-950/50 border border-slate-200/70 dark:border-slate-800/80">
             <div className="text-xs font-bold text-slate-900 dark:text-white flex items-center space-x-1.5">

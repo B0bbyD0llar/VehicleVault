@@ -315,4 +315,14 @@ export const settings = {
   autoBackupEmpty: 'Er zijn nog geen opgeslagen server-backups.',
   autoBackupRestoreBtn: 'Herstellen',
   autoBackupConfirmDelete: 'Weet je zeker dat je server-backup "{file}" wilt verwijderen?',
+
+  // UI Design switcher
+  uiDesignTitle: 'Interface-stijl (Hele applicatie)',
+  uiDesignHint: 'Kies tussen het standaard kaartontwerp of het strakke Precision Cockpit ontwerp zonder schaduwen.',
+  uiDesignClassicTitle: 'Standaard (Classic Cards)',
+  uiDesignClassicDesc: 'Afgeronde kaarten, zachte schaduwen en kleuraccenten.',
+  uiDesignPrecisionTitle: 'Precision Cockpit',
+  uiDesignPrecisionDesc: 'Strakke 1px haarlijnen, scherpe hoeken, nul schaduwen en tabular-nums.',
+  uiDesignActiveBadge: 'Actief',
+  uiDesignSaveFailed: 'Fout bij opslaan van interface-stijl',
 };

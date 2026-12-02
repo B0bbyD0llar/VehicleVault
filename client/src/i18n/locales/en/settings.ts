@@ -317,4 +317,14 @@ export const settings: Record<keyof typeof nl, string> = {
   autoBackupEmpty: 'No server backups stored yet.',
   autoBackupRestoreBtn: 'Restore',
   autoBackupConfirmDelete: 'Are you sure you want to delete server backup "{file}"?',
+
+  // UI Design switcher
+  uiDesignTitle: 'Interface Style (App-wide)',
+  uiDesignHint: 'Choose between the classic rounded card layout or the flat Precision Cockpit style without shadows.',
+  uiDesignClassicTitle: 'Classic Cards',
+  uiDesignClassicDesc: 'Rounded cards, soft shadows, and vibrant accents.',
+  uiDesignPrecisionTitle: 'Precision Cockpit',
+  uiDesignPrecisionDesc: 'Crisp 1px hairlines, tighter corners, zero shadows, and tabular numerals.',
+  uiDesignActiveBadge: 'Active',
+  uiDesignSaveFailed: 'Failed to save interface style',
 };

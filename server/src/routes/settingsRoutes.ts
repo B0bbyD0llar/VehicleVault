@@ -15,5 +15,8 @@ router.put('/security', requireAuth, requireAdmin, SettingsController.updateSecu
 router.get('/modules', SettingsController.getModuleSettings);
 router.put('/modules', requireAuth, requireAdmin, SettingsController.updateModuleSettings);
 
+router.get('/ui-design', SettingsController.getUiDesign);
+router.put('/ui-design', requireAuth, requireAdmin, SettingsController.updateUiDesign);
+
 export default router;
 

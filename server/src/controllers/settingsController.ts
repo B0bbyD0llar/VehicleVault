@@ -288,4 +288,32 @@ export class SettingsController {
       res.status(500).json({ error: err?.message || 'Fout bij opslaan van module-instellingen' });
     }
   }
+
+  public static async getUiDesign(_req: Request, res: Response): Promise<void> {
+    try {
+      const raw = getSystemSetting('ui_design');
+      const uiDesign = raw === 'precision' ? 'precision' : 'classic';
+      res.json({ uiDesign });
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || 'Fout bij ophalen van UI-stijl' });
+    }
+  }
+
+  public static async updateUiDesign(req: Request, res: Response): Promise<void> {
+    if (req.user?.role !== 'admin') {
+      res.status(403).json({ error: 'Beheerderstoegang vereist' });
+      return;
+    }
+    try {
+      const { uiDesign } = req.body || {};
+      if (uiDesign !== 'classic' && uiDesign !== 'precision') {
+        res.status(400).json({ error: 'Ongeldige UI-stijl (classic of precision verwacht)' });
+        return;
+      }
+      setSystemSetting('ui_design', uiDesign);
+      res.json({ success: true, uiDesign });
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || 'Fout bij opslaan van UI-stijl' });
+    }
+  }
 }

@@ -185,3 +185,28 @@
 .animate-float-delayed {
   animation: floatDelayed 4.5s ease-in-out infinite;
 }
+
+/* Precision Cockpit UI Design Mode (Flat 1px hairlines, crisp corners, tabular numerals, zero shadows) */
+html[data-ui="precision"] .rounded-2xl {
+  border-radius: 0.5rem !important;
+}
+html[data-ui="precision"] .rounded-xl {
+  border-radius: 0.375rem !important;
+}
+html[data-ui="precision"] .shadow-2xs,
+html[data-ui="precision"] .shadow-xs,
+html[data-ui="precision"] .shadow-sm,
+html[data-ui="precision"] .shadow-md,
+html[data-ui="precision"] .shadow-lg,
+html[data-ui="precision"] .shadow-xl {
+  box-shadow: none !important;
+}
+html[data-ui="precision"] .backdrop-blur,
+html[data-ui="precision"] .backdrop-blur-xs,
+html[data-ui="precision"] .backdrop-blur-md {
+  backdrop-filter: none !important;
+}
+html[data-ui="precision"] table,
+html[data-ui="precision"] .font-mono {
+  font-variant-numeric: tabular-nums;
+}
