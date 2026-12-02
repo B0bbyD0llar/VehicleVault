@@ -1,3 +1,5 @@
+import type { TranslationKey } from '../i18n/translations.js';
+
 /**
  * Format an ISO date string (YYYY-MM-DD or full ISO timestamp) to Dutch display format (DD-MM-YYYY).
  * Returns fallback (default '—') if null/undefined/empty.
@@ -50,25 +52,28 @@ export function formatDisplayDateTime(dateStr?: string | null, fallback = '—')
   return `${day}-${month}-${year} ${hours}:${minutes}`;
 }
 
+type Translate = (key: TranslationKey, params?: Record<string, string | number>) => string;
+
 /**
- * Formats a date into a human-friendly relative time string in Dutch (e.g. 'Zojuist', '2u geleden', 'Gisteren', '5d geleden').
+ * Formats a date into a short human-friendly relative time string in the UI language
+ * (e.g. 'Just now', '2h ago', 'Yesterday', '5d ago'). Pass `t` from useLanguage().
  */
-export function formatRelativeTime(dateStr?: string | null): string {
-  if (!dateStr) return 'Nooit';
+export function formatRelativeTime(dateStr: string | null | undefined, t: Translate): string {
+  if (!dateStr) return t('relativeNever');
   const d = new Date(dateStr);
-  if (isNaN(d.getTime())) return 'Onbekend';
+  if (isNaN(d.getTime())) return t('relativeUnknown');
 
   const diffSec = Math.floor((Date.now() - d.getTime()) / 1000);
-  if (diffSec < 60) return 'Zojuist';
+  if (diffSec < 60) return t('relativeJustNow');
   const diffMin = Math.floor(diffSec / 60);
-  if (diffMin < 60) return `${diffMin}m geleden`;
+  if (diffMin < 60) return t('relativeMinutesAgo', { count: diffMin });
   const diffHours = Math.floor(diffMin / 60);
-  if (diffHours < 24) return `${diffHours}u geleden`;
+  if (diffHours < 24) return t('relativeHoursAgo', { count: diffHours });
   const diffDays = Math.floor(diffHours / 24);
-  if (diffDays === 1) return 'Gisteren';
-  if (diffDays < 30) return `${diffDays}d geleden`;
+  if (diffDays === 1) return t('yesterday');
+  if (diffDays < 30) return t('relativeDaysAgo', { count: diffDays });
   const diffMonths = Math.floor(diffDays / 30);
-  if (diffMonths < 12) return `${diffMonths} mnd geleden`;
-  return `${Math.floor(diffDays / 365)} jr geleden`;
+  if (diffMonths < 12) return t('relativeMonthsAgo', { count: diffMonths });
+  return t('relativeYearsAgo', { count: Math.floor(diffDays / 365) });
 }
 

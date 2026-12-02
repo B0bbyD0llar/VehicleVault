@@ -98,4 +98,14 @@ export const common = {
   profileCopySensorYaml: 'Kopieer Sensor YAML',
   profileOdoYamlTitle: '2. Kilometerstand Syncen (REST Command YAML)',
   profileCopyCommandYaml: 'Kopieer Commando YAML',
+
+  // Relative time (utils/format.ts)
+  relativeNever: 'Nooit',
+  relativeUnknown: 'Onbekend',
+  relativeJustNow: 'Zojuist',
+  relativeMinutesAgo: '{count}m geleden',
+  relativeHoursAgo: '{count}u geleden',
+  relativeDaysAgo: '{count}d geleden',
+  relativeMonthsAgo: '{count} mnd geleden',
+  relativeYearsAgo: '{count} jr geleden',
 };

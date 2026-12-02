@@ -196,7 +196,7 @@ export const UsersSettingsTab: React.FC = () => {
     const lastActiveText = user?.last_active_at
       ? t('usersLastActive', {
           date: formatDisplayDate(user.last_active_at),
-          relative: formatRelativeTime(user.last_active_at),
+          relative: formatRelativeTime(user.last_active_at, t),
         })
       : t('usersNeverLoggedIn');
     const warningVehicles = (user?.vehicle_count || 0) > 0
@@ -463,7 +463,7 @@ export const UsersSettingsTab: React.FC = () => {
                           <div className="font-bold text-slate-800 dark:text-slate-200 flex items-center space-x-1.5">
                             <Activity className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                             <span>{formatDisplayDateTime(u.last_active_at)}</span>
-                            <span className="text-[10px] font-normal text-slate-400">({formatRelativeTime(u.last_active_at)})</span>
+                            <span className="text-[10px] font-normal text-slate-400">({formatRelativeTime(u.last_active_at, t)})</span>
                           </div>
                           <div className="text-[10px] text-slate-400 flex items-center space-x-2 mt-0.5">
                             {u.last_change_at && (
@@ -472,7 +472,7 @@ export const UsersSettingsTab: React.FC = () => {
                                 title={t('usersLastChangeTitle', { date: formatDisplayDateTime(u.last_change_at) })}
                               >
                                 <Edit3 className="w-2.5 h-2.5" />
-                                <span>{t('usersChanged', { relative: formatRelativeTime(u.last_change_at) })}</span>
+                                <span>{t('usersChanged', { relative: formatRelativeTime(u.last_change_at, t) })}</span>
                               </span>
                             )}
                             {u.last_login_at && (
@@ -481,7 +481,7 @@ export const UsersSettingsTab: React.FC = () => {
                                 title={t('usersLastLoginTitle', { date: formatDisplayDateTime(u.last_login_at) })}
                               >
                                 <LogIn className="w-2.5 h-2.5" />
-                                <span>{t('usersLogin', { relative: formatRelativeTime(u.last_login_at) })}</span>
+                                <span>{t('usersLogin', { relative: formatRelativeTime(u.last_login_at, t) })}</span>
                               </span>
                             )}
                           </div>
