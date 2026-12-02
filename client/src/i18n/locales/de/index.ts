@@ -1,5 +1,6 @@
 import { common } from './common.js';
 import { vehicles } from './vehicles.js';
+import { vignettes } from './vignettes.js';
 import { maintenance } from './maintenance.js';
 import { fuel } from './fuel.js';
 import { analytics } from './analytics.js';
@@ -14,6 +15,7 @@ import { expenses } from './expenses.js';
 export const de = {
   ...common,
   ...vehicles,
+  ...vignettes,
   ...maintenance,
   ...fuel,
   ...analytics,
