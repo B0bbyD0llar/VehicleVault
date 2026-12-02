@@ -124,4 +124,19 @@ export const maintenance: Record<keyof typeof nl, string> = {
   milestoneApplyYears: 'Calculate',
   milestoneTargetSummary: 'Target: {km} km / {date}',
   milestoneCompletedLabel: 'Mark milestone as completed',
+
+  // Simple Garage & APK mode
+  modeSimple: 'Simple (Garage & Inspection)',
+  modeAdvanced: 'Detailed (Parts)',
+  simpleApkTitle: 'Inspection & Reminder',
+  simpleApkValidUntil: 'Valid until {date}',
+  simpleApkNotSet: 'No inspection date set yet',
+  simpleApkReminderLabel: 'Receive inspection reminders',
+  simpleApkReminderHint: 'Alert at 30, 14, and 7 days before expiry',
+  simpleScheduleTitle: 'Maintenance Schedule & Garage Visits',
+  simpleScheduleHint: 'Set when your car needs to visit the garage (e.g. every 15,000 km / 1 year, or at 90,000 km / 6 years).',
+  simpleMaintReminderLabel: 'Receive maintenance reminders',
+  simpleAddScheduleBtn: 'Add service / schedule',
+  simpleNoSchedule: 'No maintenance schedule set yet. Add your next service or interval.',
+  simpleHiddenPartsHint: '{count} detailed parts (such as spark plugs/filters) are hidden in Simple mode.',
 };

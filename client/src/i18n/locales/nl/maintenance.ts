@@ -122,4 +122,19 @@ export const maintenance = {
   milestoneApplyYears: 'Bereken',
   milestoneTargetSummary: 'Doel: {km} km / {date}',
   milestoneCompletedLabel: 'Mijlpaal markeren als afgerond',
+
+  // Simple Garage & APK mode
+  modeSimple: 'Simpel (Garage & APK)',
+  modeAdvanced: 'Uitgebreid (Onderdelen)',
+  simpleApkTitle: 'APK / Keuring & Herinnering',
+  simpleApkValidUntil: 'Geldig t/m {date}',
+  simpleApkNotSet: 'Nog geen APK-datum ingesteld',
+  simpleApkReminderLabel: 'APK-herinnering ontvangen',
+  simpleApkReminderHint: 'Seintje bij 30, 14 en 7 dagen voor vervaldatum',
+  simpleScheduleTitle: 'Onderhoudsschema & Garagebeurten',
+  simpleScheduleHint: 'Stel in wanneer je auto naar de garage moet (bijv. elke 15.000 km / 1 jaar, of bij 90.000 km / 6 jaar).',
+  simpleMaintReminderLabel: 'Onderhouds-herinnering ontvangen',
+  simpleAddScheduleBtn: 'Beurt / Schema toevoegen',
+  simpleNoSchedule: 'Nog geen onderhoudsschema ingesteld. Voeg je eerstvolgende beurt of interval toe.',
+  simpleHiddenPartsHint: '{count} gedetailleerde onderdelen (zoals bougies/filters) zijn verborgen in Simpel-modus.',
 };

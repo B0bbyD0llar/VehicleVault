@@ -22,15 +22,26 @@ import { ServiceRecordsTable } from '../components/maintenance/ServiceRecordsTab
 import { ServiceRecordModal } from '../components/maintenance/ServiceRecordModal.js';
 import { IntervalModal } from '../components/maintenance/IntervalModal.js';
 import { ServiceDetailsModal } from '../components/maintenance/ServiceDetailsModal.js';
+import { SimpleMaintenanceView } from '../components/maintenance/SimpleMaintenanceView.js';
 
 interface ContextType {
   vehicles: Vehicle[];
   selectedVehicle: Vehicle | null;
+  refreshVehicles: () => void;
 }
 
 export const Maintenance: React.FC = () => {
-  const { selectedVehicle } = useOutletContext<ContextType>();
+  const { selectedVehicle, refreshVehicles } = useOutletContext<ContextType>();
   const { t } = useLanguage();
+  const [viewMode, setViewMode] = useState<'simple' | 'advanced'>(() => {
+    const saved = localStorage.getItem('vv_maint_mode');
+    return saved === 'advanced' ? 'advanced' : 'simple';
+  });
+
+  const handleSetViewMode = (mode: 'simple' | 'advanced') => {
+    setViewMode(mode);
+    localStorage.setItem('vv_maint_mode', mode);
+  };
 
   const [intervals, setIntervals] = useState<MaintenanceInterval[]>([]);
   const [records, setRecords] = useState<ServiceRecord[]>([]);
@@ -156,6 +167,31 @@ export const Maintenance: React.FC = () => {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center space-x-1 bg-slate-100 dark:bg-slate-900/60 p-1 rounded-xl border border-slate-200 dark:border-slate-800 text-xs">
+            <button
+              type="button"
+              onClick={() => handleSetViewMode('simple')}
+              className={`px-3 py-1.5 rounded-lg font-semibold transition ${
+                viewMode === 'simple'
+                  ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-2xs'
+                  : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              {t('modeSimple')}
+            </button>
+            <button
+              type="button"
+              onClick={() => handleSetViewMode('advanced')}
+              className={`px-3 py-1.5 rounded-lg font-semibold transition ${
+                viewMode === 'advanced'
+                  ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-2xs'
+                  : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              {t('modeAdvanced')}
+            </button>
+          </div>
+
           <button
             onClick={() => {
               setEditingInterval(null);
@@ -179,68 +215,87 @@ export const Maintenance: React.FC = () => {
         </div>
       </div>
 
-      {/* Maintenance KPI Summary Cards */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl p-4 shadow-sm">
-          <div className="flex items-center justify-between text-slate-500 text-xs mb-1">
-            <span>{t('totalFleetSpend')}</span>
-            <CircleDollarSign className="w-4 h-4 text-slate-400" />
-          </div>
-          <div className="text-lg font-bold text-slate-900 dark:text-white font-mono">
-            € {totalSpend.toFixed(2)}
-          </div>
-          <span className="text-[10px] text-slate-400">
-            {preOwnershipCount > 0
-              ? t('recordsOwnAndPreOwnership', { own: ownRecords.length, pre: preOwnershipCount })
-              : t('recordsCount', { count: ownRecords.length })}
-          </span>
-        </div>
+      {viewMode === 'simple' ? (
+        <SimpleMaintenanceView
+          vehicle={selectedVehicle}
+          intervals={intervals}
+          onAddSchedule={() => {
+            setEditingInterval(null);
+            setIsIntervalModalOpen(true);
+          }}
+          onEditInterval={(int) => {
+            setEditingInterval(int);
+            setIsIntervalModalOpen(true);
+          }}
+          onDeleteInterval={handleDeleteInterval}
+          onVehicleUpdated={refreshVehicles}
+        />
+      ) : (
+        <>
+          {/* Maintenance KPI Summary Cards */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl p-4 shadow-sm">
+              <div className="flex items-center justify-between text-slate-500 text-xs mb-1">
+                <span>{t('totalFleetSpend')}</span>
+                <CircleDollarSign className="w-4 h-4 text-slate-400" />
+              </div>
+              <div className="text-lg font-bold text-slate-900 dark:text-white font-mono">
+                € {totalSpend.toFixed(2)}
+              </div>
+              <span className="text-[10px] text-slate-400">
+                {preOwnershipCount > 0
+                  ? t('recordsOwnAndPreOwnership', { own: ownRecords.length, pre: preOwnershipCount })
+                  : t('recordsCount', { count: ownRecords.length })}
+              </span>
+            </div>
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl p-4 shadow-sm">
-          <div className="flex items-center justify-between text-slate-500 text-xs mb-1">
-            <span>{t('partsCostShort')}</span>
-            <Package className="w-4 h-4 text-sky-500" />
-          </div>
-          <div className="text-lg font-bold text-slate-900 dark:text-white font-mono">
-            € {totalParts.toFixed(2)}
-          </div>
-          <span className="text-[10px] text-slate-400">{t('partsConsumables')}</span>
-        </div>
+            <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl p-4 shadow-sm">
+              <div className="flex items-center justify-between text-slate-500 text-xs mb-1">
+                <span>{t('partsCostShort')}</span>
+                <Package className="w-4 h-4 text-sky-500" />
+              </div>
+              <div className="text-lg font-bold text-slate-900 dark:text-white font-mono">
+                € {totalParts.toFixed(2)}
+              </div>
+              <span className="text-[10px] text-slate-400">{t('partsConsumables')}</span>
+            </div>
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl p-4 shadow-sm">
-          <div className="flex items-center justify-between text-slate-500 text-xs mb-1">
-            <span>{t('laborCostShort')}</span>
-            <Wrench className="w-4 h-4 text-amber-500" />
-          </div>
-          <div className="text-lg font-bold text-slate-900 dark:text-white font-mono">
-            € {totalLabor.toFixed(2)}
-          </div>
-          <span className="text-[10px] text-slate-400">{t('garageWorkshopLabor')}</span>
-        </div>
+            <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl p-4 shadow-sm">
+              <div className="flex items-center justify-between text-slate-500 text-xs mb-1">
+                <span>{t('laborCostShort')}</span>
+                <Wrench className="w-4 h-4 text-amber-500" />
+              </div>
+              <div className="text-lg font-bold text-slate-900 dark:text-white font-mono">
+                € {totalLabor.toFixed(2)}
+              </div>
+              <span className="text-[10px] text-slate-400">{t('garageWorkshopLabor')}</span>
+            </div>
 
-        <div className="bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-800/50 rounded-xl p-4 shadow-sm">
-          <div className="flex items-center justify-between text-emerald-700 dark:text-emerald-400 text-xs mb-1 font-semibold">
-            <span>{t('totalDiySaved')}</span>
-            <Sparkles className="w-4 h-4 text-emerald-500" />
+            <div className="bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-800/50 rounded-xl p-4 shadow-sm">
+              <div className="flex items-center justify-between text-emerald-700 dark:text-emerald-400 text-xs mb-1 font-semibold">
+                <span>{t('totalDiySaved')}</span>
+                <Sparkles className="w-4 h-4 text-emerald-500" />
+              </div>
+              <div className="text-lg font-bold text-emerald-700 dark:text-emerald-400 font-mono">
+                ~ € {totalDiySavings.toFixed(0)}
+              </div>
+              <span className="text-[10px] text-emerald-600/80 dark:text-emerald-500/80">
+                {t(diyRecords.length === 1 ? 'diyServicesCountOne' : 'diyServicesCount', { count: diyRecords.length })}
+              </span>
+            </div>
           </div>
-          <div className="text-lg font-bold text-emerald-700 dark:text-emerald-400 font-mono">
-            ~ € {totalDiySavings.toFixed(0)}
-          </div>
-          <span className="text-[10px] text-emerald-600/80 dark:text-emerald-500/80">
-            {t(diyRecords.length === 1 ? 'diyServicesCountOne' : 'diyServicesCount', { count: diyRecords.length })}
-          </span>
-        </div>
-      </div>
 
-      {/* Intervals Grid */}
-      <IntervalCardsGrid
-        intervals={intervals}
-        onEditInterval={(int) => {
-          setEditingInterval(int);
-          setIsIntervalModalOpen(true);
-        }}
-        onDeleteInterval={handleDeleteInterval}
-      />
+          {/* Intervals Grid */}
+          <IntervalCardsGrid
+            intervals={intervals}
+            onEditInterval={(int) => {
+              setEditingInterval(int);
+              setIsIntervalModalOpen(true);
+            }}
+            onDeleteInterval={handleDeleteInterval}
+          />
+        </>
+      )}
 
       {/* Service History Table */}
       <ServiceRecordsTable

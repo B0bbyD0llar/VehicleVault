@@ -124,4 +124,19 @@ export const maintenance: Record<keyof typeof nl, string> = {
   milestoneApplyYears: 'Berechnen',
   milestoneTargetSummary: 'Ziel: {km} km / {date}',
   milestoneCompletedLabel: 'Meilenstein als erledigt markieren',
+
+  // Simple Garage & APK mode
+  modeSimple: 'Einfach (Werkstatt & TÜV)',
+  modeAdvanced: 'Erweitert (Teile)',
+  simpleApkTitle: 'TÜV / Inspektion & Erinnerung',
+  simpleApkValidUntil: 'Gültig bis {date}',
+  simpleApkNotSet: 'Noch kein Ablaufdatum hinterlegt',
+  simpleApkReminderLabel: 'Prüfungs-Erinnerung erhalten',
+  simpleApkReminderHint: 'Benachrichtigung 30, 14 und 7 Tage vor Ablauf',
+  simpleScheduleTitle: 'Wartungsplan & Werkstatttermine',
+  simpleScheduleHint: 'Lege fest, wann dein Auto in die Werkstatt muss (z. B. alle 15.000 km / 1 Jahr oder bei 90.000 km / 6 Jahren).',
+  simpleMaintReminderLabel: 'Wartungs-Erinnerung erhalten',
+  simpleAddScheduleBtn: 'Termin / Plan hinzufügen',
+  simpleNoSchedule: 'Noch kein Wartungsplan hinterlegt. Füge deinen nächsten Termin oder ein Intervall hinzu.',
+  simpleHiddenPartsHint: '{count} detaillierte Teile (wie Zündkerzen/Filter) sind im Einfach-Modus ausgeblendet.',
 };
