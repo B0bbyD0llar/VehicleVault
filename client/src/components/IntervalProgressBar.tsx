@@ -27,9 +27,21 @@ export const IntervalProgressBar: React.FC<IntervalProgressBarProps> = ({ interv
   return (
     <div className="w-full">
       <div className="flex items-center justify-between text-xs mb-1.5">
-        <span className="font-semibold text-slate-800 dark:text-slate-200">
-          {displayName}
-        </span>
+        <div className="flex items-center space-x-1.5 min-w-0">
+          <span className="font-semibold text-slate-800 dark:text-slate-200 truncate">
+            {displayName}
+          </span>
+          {interval.intervalType === 'milestone' && (
+            <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800/50 shrink-0">
+              {t('milestoneBadge')}
+            </span>
+          )}
+          {interval.isCompleted && (
+            <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/50 shrink-0">
+              {t('milestoneCompletedBadge')}
+            </span>
+          )}
+        </div>
         <div className="flex items-center space-x-2">
           {interval.triggerReason !== 'none' && (
             <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">

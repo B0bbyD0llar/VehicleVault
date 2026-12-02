@@ -16,6 +16,10 @@ export interface IntervalStatus {
   percentUsed: number;
   status: 'good' | 'warning' | 'overdue'; // green, amber, red
   triggerReason: 'distance' | 'time' | 'none';
+  intervalType: 'recurring' | 'milestone';
+  targetOdometer: number | null;
+  targetDate: string | null;
+  isCompleted: boolean;
 }
 
 export class MaintenanceService {
@@ -61,6 +65,109 @@ export class MaintenanceService {
     const now = new Date();
 
     return intervals.map((interval) => {
+      const intervalType: 'recurring' | 'milestone' =
+        interval.interval_type === 'milestone' ? 'milestone' : 'recurring';
+      const targetOdometer: number | null =
+        interval.target_odometer !== null && interval.target_odometer !== undefined
+          ? Number(interval.target_odometer)
+          : null;
+      const targetDate: string | null = interval.target_date || null;
+      const isCompleted = Boolean(interval.is_completed);
+
+      if (intervalType === 'milestone') {
+        if (isCompleted) {
+          return {
+            id: interval.id,
+            vehicleId: interval.vehicle_id,
+            categoryId: interval.category_id,
+            categoryName: interval.category_name,
+            customName: interval.custom_name,
+            intervalKm: interval.interval_km,
+            intervalMonths: interval.interval_months,
+            lastServiceDate: interval.last_service_date,
+            lastServiceOdometer: interval.last_service_odometer,
+            currentOdometer,
+            kmRemaining: null,
+            daysRemaining: null,
+            percentUsed: 100,
+            status: 'good' as const,
+            triggerReason: 'none' as const,
+            intervalType,
+            targetOdometer,
+            targetDate,
+            isCompleted: true,
+          };
+        }
+
+        let kmPercent = 0;
+        let timePercent = 0;
+        let kmRemaining: number | null = null;
+        let daysRemaining: number | null = null;
+
+        if (targetOdometer && targetOdometer > 0) {
+          kmRemaining = Math.round(targetOdometer - currentOdometer);
+          if (kmRemaining <= 0) {
+            kmPercent = 100;
+          } else {
+            const rawBaseline = Number(interval.last_service_odometer ?? vehicle?.initial_odometer ?? 0);
+            const baseline = rawBaseline < targetOdometer ? rawBaseline : 0;
+            const span = Math.max(1, targetOdometer - baseline);
+            kmPercent = Math.min(99, Math.max(0, ((currentOdometer - baseline) / span) * 100));
+            if (kmRemaining <= 1500) {
+              kmPercent = Math.max(kmPercent, 92);
+            }
+          }
+        }
+
+        if (targetDate) {
+          const tDate = new Date(targetDate);
+          if (!Number.isNaN(tDate.getTime())) {
+            daysRemaining = Math.ceil((tDate.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
+            if (daysRemaining <= 0) {
+              timePercent = 100;
+            } else if (daysRemaining <= 30) {
+              timePercent = 95;
+            } else {
+              const created = interval.created_at ? new Date(interval.created_at) : now;
+              const totalSpan = Math.max(1, (tDate.getTime() - created.getTime()) / (1000 * 60 * 60 * 24));
+              const elapsed = Math.max(0, (now.getTime() - created.getTime()) / (1000 * 60 * 60 * 24));
+              timePercent = Math.min(89, Math.max(0, (elapsed / totalSpan) * 100));
+            }
+          }
+        }
+
+        const percentUsed = Math.round(Math.max(kmPercent, timePercent));
+        let triggerReason: 'distance' | 'time' | 'none' = 'none';
+        if (kmPercent >= timePercent && kmPercent > 0) triggerReason = 'distance';
+        else if (timePercent > kmPercent && timePercent > 0) triggerReason = 'time';
+
+        let status: 'good' | 'warning' | 'overdue' = 'good';
+        if (percentUsed >= 100) status = 'overdue';
+        else if (percentUsed >= 90) status = 'warning';
+
+        return {
+          id: interval.id,
+          vehicleId: interval.vehicle_id,
+          categoryId: interval.category_id,
+          categoryName: interval.category_name,
+          customName: interval.custom_name,
+          intervalKm: interval.interval_km,
+          intervalMonths: interval.interval_months,
+          lastServiceDate: interval.last_service_date,
+          lastServiceOdometer: interval.last_service_odometer,
+          currentOdometer,
+          kmRemaining,
+          daysRemaining,
+          percentUsed,
+          status,
+          triggerReason,
+          intervalType,
+          targetOdometer,
+          targetDate,
+          isCompleted: false,
+        };
+      }
+
       let kmPercent = 0;
       let timePercent = 0;
       let kmRemaining: number | null = null;
@@ -127,6 +234,10 @@ export class MaintenanceService {
         percentUsed,
         status,
         triggerReason,
+        intervalType,
+        targetOdometer,
+        targetDate,
+        isCompleted,
       };
     });
   }

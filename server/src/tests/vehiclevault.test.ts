@@ -1123,9 +1123,11 @@ Date,Odometer,Fuel_amount,Price,Total_cost,Notes
 
       const tco = TcoService.calculateTco({ vehicleId: vehId, includeFixedExpenses: true });
       assert.equal(tco.monthlyFixedCost, 80.0);
-      // Must NOT be 30 months * 80 = 2400! It must only be for active months (Oct and Nov 2026 = 160)
-      assert.ok(tco.fixedExpensesTotal <= 160.0);
-      assert.ok(tco.totalMonths <= 2);
+      // Must NOT be 30+ months * 80 = 2400+! Only active months since 2026-10
+      const nowDate = new Date();
+      const expectedActiveMonths = Math.max(1, (nowDate.getFullYear() - 2026) * 12 + (nowDate.getMonth() - 9) + 1);
+      assert.ok(tco.fixedExpensesTotal <= expectedActiveMonths * 80.0);
+      assert.ok(tco.totalMonths <= expectedActiveMonths);
       assert.ok(tco.costPerKm < 1.0); // Not absurd €4+ per km!
     });
   });

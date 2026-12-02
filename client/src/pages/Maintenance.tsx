@@ -282,6 +282,7 @@ export const Maintenance: React.FC = () => {
           await loadData(selectedVehicle.id);
         }}
         vehicleId={selectedVehicle.id}
+        vehicle={selectedVehicle}
         categories={categories}
         editingInterval={editingInterval}
         defaultOdometer={selectedVehicle.current_odometer || selectedVehicle.initial_odometer || 0}

@@ -114,4 +114,14 @@ export const maintenance: Record<keyof typeof nl, string> = {
   // Interval modal
   customNamePlaceholder: 'Eigener Name (optional)',
   intervalSaveFailed: 'Intervall konnte nicht gespeichert werden',
+  intervalTypeRecurring: 'Wiederkehrend (alle X km / Monate)',
+  intervalTypeMilestone: 'Fester Meilenstein (bei X km / nach Y Jahren)',
+  milestoneBadge: 'Meilenstein',
+  milestoneCompletedBadge: 'Erledigt',
+  milestoneTargetKm: 'Ziel-Kilometerstand (km)',
+  milestoneTargetDate: 'Zieldatum',
+  milestoneYearsFromReg: 'Oder nach X Jahren (ab Erstzulassung/Baujahr)',
+  milestoneApplyYears: 'Berechnen',
+  milestoneTargetSummary: 'Ziel: {km} km / {date}',
+  milestoneCompletedLabel: 'Meilenstein als erledigt markieren',
 };

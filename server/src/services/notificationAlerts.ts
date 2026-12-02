@@ -116,6 +116,46 @@ export class NotificationAlerts {
             details.push(`Onderhoud alert verzonden voor ${v.name} (${overdueItems.length} items)`);
           }
         }
+
+        // Milestone warning alerts (approaching target km or date)
+        const warningMilestones = maintStatuses.filter(
+          (s) => s.intervalType === 'milestone' && s.status === 'warning' && !s.isCompleted
+        );
+        for (const item of warningMilestones) {
+          const warnKey = `notif_maint_milestone_warn_${item.id}`;
+          const lastWarn = db.get<{ updated_at: string }>(
+            'SELECT updated_at FROM system_settings WHERE key = ?',
+            [warnKey]
+          );
+          const now = new Date();
+          let shouldSendWarn = true;
+          if (lastWarn?.updated_at) {
+            const daysSince = (now.getTime() - new Date(lastWarn.updated_at).getTime()) / (1000 * 60 * 60 * 24);
+            if (daysSince < 14) shouldSendWarn = false;
+          }
+          if (shouldSendWarn) {
+            const itemName = item.customName || item.categoryName;
+            const detail =
+              item.triggerReason === 'distance' && item.kmRemaining !== null
+                ? `nog ${item.kmRemaining.toLocaleString()} km (doel: ${item.targetOdometer?.toLocaleString()} km)`
+                : item.daysRemaining !== null
+                ? `nog ${item.daysRemaining} dagen (doel: ${item.targetDate})`
+                : 'binnenkort bereikt';
+            await NotificationService.send(
+              `🔔 Gepland Onderhoud Nadert: ${v.name}`,
+              `Mijlpaal "${itemName}" komt eraan: ${detail}.`,
+              'default',
+              ['wrench', 'car']
+            );
+            db.run('INSERT OR REPLACE INTO system_settings (key, value, updated_at) VALUES (?, ?, ?)', [
+              warnKey,
+              'sent',
+              now.toISOString(),
+            ]);
+            count++;
+            details.push(`Mijlpaal vooraankondiging verzonden voor ${v.name} (${itemName})`);
+          }
+        }
       }
 
       // 2b. Open RDW Recall Check (30-day cooldown while open)

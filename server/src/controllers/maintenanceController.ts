@@ -18,6 +18,10 @@ const intervalSchema = z.object({
   interval_months: z.number().int().positive().optional().nullable(),
   last_service_date: z.string().optional().nullable(),
   last_service_odometer: z.number().nonnegative().optional().nullable(),
+  interval_type: z.enum(['recurring', 'milestone']).default('recurring'),
+  target_odometer: z.number().positive().optional().nullable(),
+  target_date: z.string().optional().nullable(),
+  is_completed: z.union([z.boolean(), z.number()]).transform((v) => Boolean(v)).optional(),
 });
 
 const serviceRecordSchema = z.object({
@@ -89,8 +93,8 @@ export class MaintenanceController {
     db.run(
       `INSERT INTO maintenance_intervals (
         id, vehicle_id, category_id, custom_name, interval_km, interval_months,
-        last_service_date, last_service_odometer, created_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        last_service_date, last_service_odometer, interval_type, target_odometer, target_date, is_completed, created_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         id,
         data.vehicle_id,
@@ -100,6 +104,10 @@ export class MaintenanceController {
         data.interval_months || null,
         data.last_service_date || null,
         data.last_service_odometer || null,
+        data.interval_type || 'recurring',
+        data.target_odometer || null,
+        data.target_date || null,
+        data.is_completed ? 1 : 0,
         new Date().toISOString(),
       ]
     );
@@ -129,9 +137,24 @@ export class MaintenanceController {
         interval_km = COALESCE(?, interval_km),
         interval_months = COALESCE(?, interval_months),
         last_service_date = COALESCE(?, last_service_date),
-        last_service_odometer = COALESCE(?, last_service_odometer)
+        last_service_odometer = COALESCE(?, last_service_odometer),
+        interval_type = COALESCE(?, interval_type),
+        target_odometer = ?,
+        target_date = ?,
+        is_completed = COALESCE(?, is_completed)
        WHERE id = ?`,
-      [data.custom_name, data.interval_km, data.interval_months, data.last_service_date, data.last_service_odometer, id]
+      [
+        data.custom_name,
+        data.interval_km,
+        data.interval_months,
+        data.last_service_date,
+        data.last_service_odometer,
+        data.interval_type ?? null,
+        data.target_odometer !== undefined ? data.target_odometer : null,
+        data.target_date !== undefined ? (data.target_date || null) : null,
+        data.is_completed !== undefined ? (data.is_completed ? 1 : 0) : null,
+        id,
+      ]
     );
 
     res.json({ success: true, message: 'Interval updated' });
@@ -282,7 +305,9 @@ export class MaintenanceController {
 
       db.run(
         `UPDATE maintenance_intervals
-         SET last_service_date = ?, last_service_odometer = ?
+         SET last_service_date = ?,
+             last_service_odometer = ?,
+             is_completed = CASE WHEN interval_type = 'milestone' THEN 1 ELSE is_completed END
          WHERE id = ? AND vehicle_id = ?`,
         [effectiveDate, effectiveOdo, intervalId, vehicleId]
       );

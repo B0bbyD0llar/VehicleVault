@@ -3,6 +3,7 @@ import { ShieldCheck, Edit2, Trash2 } from 'lucide-react';
 import { MaintenanceInterval } from '../../types/index.js';
 import { IntervalProgressBar } from '../IntervalProgressBar.js';
 import { useLanguage } from '../../context/LanguageContext.js';
+import { formatDisplayDate } from '../../utils/format.js';
 
 interface IntervalCardsGridProps {
   intervals: MaintenanceInterval[];
@@ -43,8 +44,14 @@ export const IntervalCardsGrid: React.FC<IntervalCardsGridProps> = ({
               <IntervalProgressBar interval={interval} />
               <div className="flex items-center justify-between text-[11px] text-slate-500 pt-3 mt-3 border-t border-slate-200/80 dark:border-slate-800/80 font-medium">
                 <span>
-                  {t('everyKm')} {interval.intervalKm?.toLocaleString() || '—'} km /{' '}
-                  {interval.intervalMonths ? `${interval.intervalMonths} ${t('months')}` : '—'}
+                  {interval.intervalType === 'milestone'
+                    ? t('milestoneTargetSummary', {
+                        km: interval.targetOdometer ? interval.targetOdometer.toLocaleString() : '—',
+                        date: interval.targetDate ? formatDisplayDate(interval.targetDate) : '—',
+                      })
+                    : `${t('everyKm')} ${interval.intervalKm?.toLocaleString() || '—'} km / ${
+                        interval.intervalMonths ? `${interval.intervalMonths} ${t('months')}` : '—'
+                      }`}
                 </span>
 
                 <div className="flex items-center space-x-1">

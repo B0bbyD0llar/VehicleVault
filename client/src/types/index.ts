@@ -122,6 +122,10 @@ export interface MaintenanceInterval {
   percentUsed: number;
   status: 'good' | 'warning' | 'overdue';
   triggerReason: 'distance' | 'time' | 'none';
+  intervalType?: 'recurring' | 'milestone';
+  targetOdometer?: number | null;
+  targetDate?: string | null;
+  isCompleted?: boolean;
 }
 
 export interface InvoiceLineItem {

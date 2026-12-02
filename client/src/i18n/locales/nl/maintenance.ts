@@ -112,4 +112,14 @@ export const maintenance = {
   // Interval modal
   customNamePlaceholder: 'Eigen benaming (optioneel)',
   intervalSaveFailed: 'Fout bij opslaan interval',
+  intervalTypeRecurring: 'Terugkerend (elke X km / maanden)',
+  intervalTypeMilestone: 'Vaste mijlpaal (bij X km / na Y jaar)',
+  milestoneBadge: 'Mijlpaal',
+  milestoneCompletedBadge: 'Afgerond',
+  milestoneTargetKm: 'Doel-kilometerstand (km)',
+  milestoneTargetDate: 'Doeldatum',
+  milestoneYearsFromReg: 'Of na X jaar (vanaf 1e toelating/bouwjaar)',
+  milestoneApplyYears: 'Bereken',
+  milestoneTargetSummary: 'Doel: {km} km / {date}',
+  milestoneCompletedLabel: 'Mijlpaal markeren als afgerond',
 };

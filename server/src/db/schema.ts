@@ -294,11 +294,28 @@ export function initializeDatabase(): void {
       interval_months INTEGER,
       last_service_date TEXT,
       last_service_odometer REAL,
+      interval_type TEXT NOT NULL DEFAULT 'recurring',
+      target_odometer REAL,
+      target_date TEXT,
+      is_completed INTEGER NOT NULL DEFAULT 0,
       created_at TEXT NOT NULL,
       FOREIGN KEY (vehicle_id) REFERENCES vehicles(id) ON DELETE CASCADE,
       FOREIGN KEY (category_id) REFERENCES service_categories(id) ON DELETE CASCADE
     );
   `);
+
+  if (!columnExists('maintenance_intervals', 'interval_type')) {
+    db.exec("ALTER TABLE maintenance_intervals ADD COLUMN interval_type TEXT NOT NULL DEFAULT 'recurring';");
+  }
+  if (!columnExists('maintenance_intervals', 'target_odometer')) {
+    db.exec('ALTER TABLE maintenance_intervals ADD COLUMN target_odometer REAL;');
+  }
+  if (!columnExists('maintenance_intervals', 'target_date')) {
+    db.exec('ALTER TABLE maintenance_intervals ADD COLUMN target_date TEXT;');
+  }
+  if (!columnExists('maintenance_intervals', 'is_completed')) {
+    db.exec('ALTER TABLE maintenance_intervals ADD COLUMN is_completed INTEGER NOT NULL DEFAULT 0;');
+  }
 
   // 8. Service records
   db.exec(`
