@@ -1,3 +1,25 @@
+import type { TranslationKey } from '../../i18n/translations.js';
+
+// Stored price_label values (also read by the server PDF/ZIP export) → UI label key.
+export const PRICE_LABEL_KEYS: Record<string, TranslationKey> = {
+  'Vraagprijs': 'showcasePriceAsking',
+  'Bieden vanaf': 'showcasePriceBidding',
+  'Vaste meeneemprijs': 'showcasePriceFixed',
+  'Inruilprijs': 'showcasePriceTradeIn',
+  'Prijs op aanvraag': 'showcasePriceOnRequest',
+  'Geen prijs tonen': 'showcasePriceHidden',
+};
+
+export type ShowcasePhotoCategory = 'exterieur' | 'interieur' | 'details' | 'gebruikssporen';
+
+// Stored photo category values → UI label key.
+export const PHOTO_CATEGORY_KEYS: Record<ShowcasePhotoCategory, TranslationKey> = {
+  exterieur: 'showcasePhotoCatExterior',
+  interieur: 'showcasePhotoCatInterior',
+  details: 'showcasePhotoCatDetails',
+  gebruikssporen: 'showcasePhotoCatWear',
+};
+
 export interface ShowcaseOptionGroup {
   category: string;
   items: string[];

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Eye, EyeOff, Copy, ExternalLink, Download, FileText, Check } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext.js';
+import { PRICE_LABEL_KEYS } from './showcaseConstants.js';
 
 interface ShowcaseLinkTabProps {
   isActive: boolean;
@@ -53,7 +54,7 @@ export const ShowcaseLinkTab: React.FC<ShowcaseLinkTabProps> = ({
   contactLocation,
   setContactLocation,
 }) => {
-  const { lang } = useLanguage();
+  const { t } = useLanguage();
 
   return (
     <div className="space-y-5">
@@ -78,23 +79,17 @@ export const ShowcaseLinkTab: React.FC<ShowcaseLinkTabProps> = ({
           <div>
             <div className="flex items-center space-x-2">
               <h4 className="text-sm font-black text-slate-900 dark:text-white">
-                Status: {isActive ? (lang === 'nl' ? 'Openbaar Online' : 'Publicly Online') : (lang === 'nl' ? 'Uitgeschakeld (Privé)' : 'Disabled (Private)')}
+                {isActive ? t('showcaseStatusOnline') : t('showcaseStatusOffline')}
               </h4>
               {isActive && (
                 <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  <span>{lang === 'nl' ? 'Zichtbaar' : 'Live'}</span>
+                  <span>{t('showcaseLiveBadge')}</span>
                 </span>
               )}
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              {isActive
-                ? (lang === 'nl'
-                    ? 'Iedereen met de unieke link kan dit verkoopdossier zonder inlogaccount bekijken.'
-                    : 'Anyone with this unique link can view this showcase dossier without logging in.')
-                : (lang === 'nl'
-                    ? 'De pagina is momenteel niet toegankelijk voor bezoekers (geeft 404).'
-                    : 'This public page is currently disabled.')}
+              {isActive ? t('showcaseOnlineHint') : t('showcaseOfflineHint')}
             </p>
           </div>
         </div>
@@ -111,16 +106,16 @@ export const ShowcaseLinkTab: React.FC<ShowcaseLinkTabProps> = ({
             }`}
           >
             {togglingActive ? (
-              <span>Bezig...</span>
+              <span>{t('showcaseBusy')}</span>
             ) : isActive ? (
               <>
                 <EyeOff className="w-3.5 h-3.5" />
-                <span>Offline Halen</span>
+                <span>{t('showcaseTakeOffline')}</span>
               </>
             ) : (
               <>
                 <Eye className="w-3.5 h-3.5" />
-                <span>Nu Live Zetten</span>
+                <span>{t('showcaseGoLive')}</span>
               </>
             )}
           </button>
@@ -130,7 +125,7 @@ export const ShowcaseLinkTab: React.FC<ShowcaseLinkTabProps> = ({
       {/* Shareable Link Box */}
       <div className="space-y-1.5">
         <label className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
-          Openbare Verkooppagina Link & Unieke URL
+          {t('showcaseLinkLabel')}
         </label>
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
           <div className="flex-1 flex items-center bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-accent-500/20 focus-within:border-accent-500 h-10 transition">
@@ -141,7 +136,7 @@ export const ShowcaseLinkTab: React.FC<ShowcaseLinkTabProps> = ({
               type="text"
               value={publicSlug}
               onChange={(e) => setPublicSlug(e.target.value.toLowerCase().replace(/[^a-z0-9-_]/g, ''))}
-              placeholder="unieke-naam"
+              placeholder={t('showcaseSlugPlaceholder')}
               className="flex-1 h-full px-3 text-xs font-mono font-bold text-slate-900 dark:text-white bg-transparent outline-none min-w-0"
             />
           </div>
@@ -152,7 +147,7 @@ export const ShowcaseLinkTab: React.FC<ShowcaseLinkTabProps> = ({
               className="h-10 px-4 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold inline-flex items-center space-x-1.5 transition border border-slate-200 dark:border-slate-700 shrink-0"
             >
               {copiedLink ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
-              <span>{copiedLink ? 'Gekopieerd!' : 'Kopiëren'}</span>
+              <span>{copiedLink ? t('copied') : t('showcaseCopy')}</span>
             </button>
             <a
               href={publicUrl}
@@ -161,7 +156,7 @@ export const ShowcaseLinkTab: React.FC<ShowcaseLinkTabProps> = ({
               className="h-10 px-4 bg-accent-600 hover:bg-accent-700 text-white rounded-xl text-xs font-bold inline-flex items-center space-x-1.5 transition shrink-0 shadow-xs"
             >
               <ExternalLink className="w-4 h-4" />
-              <span>{lang === 'nl' ? 'Bekijken' : 'View Public'}</span>
+              <span>{t('view')}</span>
             </a>
           </div>
         </div>
@@ -172,12 +167,10 @@ export const ShowcaseLinkTab: React.FC<ShowcaseLinkTabProps> = ({
         <div>
           <h4 className="text-sm font-bold text-blue-950 dark:text-blue-100 flex items-center space-x-2">
             <Download className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-            <span>{lang === 'nl' ? 'Verkoopdossier Exporteren (PDF & ZIP)' : 'Export Sales Dossier (PDF & ZIP)'}</span>
+            <span>{t('showcaseExportTitle')}</span>
           </h4>
           <p className="text-xs text-blue-800/80 dark:text-blue-300 mt-1 max-w-xl leading-relaxed">
-            {lang === 'nl'
-              ? "Download een complete printklare PDF-brochure inclusief alle foto's, of een zelfstandig HTML/CSS/JS ZIP-pakket voor eigen hosting."
-              : "Download a print-ready PDF brochure including all photos, or a standalone HTML/CSS/JS ZIP package for custom hosting."}
+            {t('showcaseExportHint')}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -187,7 +180,7 @@ export const ShowcaseLinkTab: React.FC<ShowcaseLinkTabProps> = ({
             className="h-10 px-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold inline-flex items-center space-x-2 transition shrink-0 shadow-xs hover:scale-[1.02]"
           >
             <FileText className="w-4 h-4" />
-            <span>{lang === 'nl' ? 'PDF Uitdraai' : 'Download PDF'}</span>
+            <span>{t('showcaseDownloadPdf')}</span>
           </button>
           <button
             type="button"
@@ -195,7 +188,7 @@ export const ShowcaseLinkTab: React.FC<ShowcaseLinkTabProps> = ({
             className="h-10 px-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold inline-flex items-center space-x-2 transition shrink-0 shadow-xs hover:scale-[1.02]"
           >
             <Download className="w-4 h-4" />
-            <span>{lang === 'nl' ? 'ZIP Pakket' : 'Static ZIP'}</span>
+            <span>{t('showcaseDownloadZip')}</span>
           </button>
         </div>
       </div>
@@ -203,23 +196,20 @@ export const ShowcaseLinkTab: React.FC<ShowcaseLinkTabProps> = ({
       {/* Pricing & Contact Form */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
         <div>
-          <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1.5">Prijslabel</label>
+          <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1.5">{t('showcasePriceLabel')}</label>
           <select
             value={priceLabel}
             onChange={(e) => setPriceLabel(e.target.value)}
             className="w-full h-10 bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 text-xs text-slate-900 dark:text-white font-medium focus:outline-none focus:ring-2 focus:ring-accent-500/20 focus:border-accent-500 transition"
           >
-            <option value="Vraagprijs">Vraagprijs</option>
-            <option value="Bieden vanaf">Bieden vanaf</option>
-            <option value="Vaste meeneemprijs">Vaste meeneemprijs</option>
-            <option value="Inruilprijs">Inruilprijs</option>
-            <option value="Prijs op aanvraag">Prijs op aanvraag</option>
-            <option value="Geen prijs tonen">Geen prijs tonen (verbergen)</option>
+            {Object.entries(PRICE_LABEL_KEYS).map(([value, key]) => (
+              <option key={value} value={value}>{t(key)}</option>
+            ))}
           </select>
         </div>
 
         <div>
-          <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1.5">Vraagprijs (€)</label>
+          <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1.5">{t('showcaseAskingPriceLabel')}</label>
           <input
             type="number"
             value={priceLabel === 'Geen prijs tonen' ? '' : askingPrice}
@@ -227,55 +217,55 @@ export const ShowcaseLinkTab: React.FC<ShowcaseLinkTabProps> = ({
             disabled={priceLabel === 'Geen prijs tonen' || priceLabel === 'Prijs op aanvraag'}
             placeholder={
               priceLabel === 'Geen prijs tonen'
-                ? 'Geen prijs zichtbaar op pagina'
+                ? t('showcasePriceHiddenPlaceholder')
                 : priceLabel === 'Prijs op aanvraag'
-                ? 'Prijs op aanvraag'
-                : 'bijv. 8950 (leeg laten = geen prijs tonen)'
+                ? t('showcasePriceOnRequest')
+                : t('showcaseAskingPricePlaceholder')
             }
             className="w-full h-10 bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 text-xs text-slate-900 dark:text-white font-mono focus:outline-none focus:ring-2 focus:ring-accent-500/20 focus:border-accent-500 transition disabled:opacity-50"
           />
         </div>
 
         <div>
-          <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1.5">WhatsApp Nummer</label>
+          <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1.5">{t('showcaseWhatsappLabel')}</label>
           <input
             type="text"
             value={contactWhatsapp}
             onChange={(e) => setContactWhatsapp(e.target.value)}
-            placeholder="bijv. +31612345678"
+            placeholder={t('showcaseWhatsappPlaceholder')}
             className="w-full h-10 bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-accent-500/20 focus:border-accent-500 transition"
           />
         </div>
 
         <div>
-          <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1.5">Telefoonnummer</label>
+          <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1.5">{t('showcasePhoneLabel')}</label>
           <input
             type="text"
             value={contactPhone}
             onChange={(e) => setContactPhone(e.target.value)}
-            placeholder="bijv. 06-12345678"
+            placeholder={t('showcasePhonePlaceholder')}
             className="w-full h-10 bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-accent-500/20 focus:border-accent-500 transition"
           />
         </div>
 
         <div>
-          <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1.5">Contact E-mailadres</label>
+          <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1.5">{t('showcaseEmailLabel')}</label>
           <input
             type="email"
             value={contactEmail}
             onChange={(e) => setContactEmail(e.target.value)}
-            placeholder="bijv. koper@domein.nl"
+            placeholder={t('showcaseEmailPlaceholder')}
             className="w-full h-10 bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-accent-500/20 focus:border-accent-500 transition"
           />
         </div>
 
         <div>
-          <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1.5">Locatie Bezichtiging</label>
+          <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1.5">{t('showcaseLocationLabel')}</label>
           <input
             type="text"
             value={contactLocation}
             onChange={(e) => setContactLocation(e.target.value)}
-            placeholder="Woonplaats of regio"
+            placeholder={t('showcaseLocationPlaceholder')}
             className="w-full h-10 bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-accent-500/20 focus:border-accent-500 transition"
           />
         </div>
