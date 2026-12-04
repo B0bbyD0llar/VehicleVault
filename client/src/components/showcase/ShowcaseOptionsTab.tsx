@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Plus, X, RotateCcw, Check, Sparkles, Trash2 } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext.js';
 import { ShowcaseOptionGroup, DEFAULT_SHOWCASE_OPTIONS, SUGGESTED_OPTIONS_BY_CATEGORY } from './showcaseConstants.js';
 
 interface ShowcaseOptionsTabProps {
@@ -11,6 +12,7 @@ export const ShowcaseOptionsTab: React.FC<ShowcaseOptionsTabProps> = ({
   optionsList,
   onChange,
 }) => {
+  const { t } = useLanguage();
   const [selectedCatIdx, setSelectedCatIdx] = useState(0);
   const [newInputText, setNewInputText] = useState('');
   const [newCategoryName, setNewCategoryName] = useState('');
@@ -69,7 +71,7 @@ export const ShowcaseOptionsTab: React.FC<ShowcaseOptionsTabProps> = ({
   const handleDeleteCategory = (idxToDelete: number) => {
     const grp = optionsList[idxToDelete];
     if (!grp) return;
-    if (grp.items.length > 0 && !window.confirm(`Categorie "${grp.category}" inclusief ${grp.items.length} opties verwijderen?`)) {
+    if (grp.items.length > 0 && !window.confirm(t('showcaseDeleteCategoryConfirm', { category: grp.category, count: grp.items.length }))) {
       return;
     }
     const updated = optionsList.filter((_, i) => i !== idxToDelete);
@@ -78,7 +80,7 @@ export const ShowcaseOptionsTab: React.FC<ShowcaseOptionsTabProps> = ({
   };
 
   const handleResetDefaults = () => {
-    if (window.confirm('Weet je zeker dat je alle opties wilt herstellen naar de aanbevolen standaardset?')) {
+    if (window.confirm(t('showcaseResetDefaultsConfirm'))) {
       onChange(JSON.parse(JSON.stringify(DEFAULT_SHOWCASE_OPTIONS)));
       setSelectedCatIdx(0);
     }
@@ -99,13 +101,13 @@ export const ShowcaseOptionsTab: React.FC<ShowcaseOptionsTabProps> = ({
         <div>
           <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center space-x-2">
             <Sparkles className="w-4 h-4 text-accent-500" />
-            <span>Opties & Accessoires Beheer</span>
+            <span>{t('showcaseOptionsTitle')}</span>
             <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-accent-100 dark:bg-accent-950/70 text-accent-700 dark:text-accent-300">
-              {totalCount} {totalCount === 1 ? 'optie actief' : 'opties actief'}
+              {t(totalCount === 1 ? 'showcaseOptionsActiveOne' : 'showcaseOptionsActiveMany', { count: totalCount })}
             </span>
           </h4>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Selecteer hieronder een categorie om opties in te zien, te verwijderen of met 1 klik toe te voegen.
+            {t('showcaseOptionsHint')}
           </p>
         </div>
 
@@ -113,10 +115,10 @@ export const ShowcaseOptionsTab: React.FC<ShowcaseOptionsTabProps> = ({
           type="button"
           onClick={handleResetDefaults}
           className="h-9 px-3 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-semibold inline-flex items-center space-x-1.5 transition shrink-0"
-          title="Herstel naar de standaard fabrieksopties"
+          title={t('showcaseResetDefaultsTitle')}
         >
           <RotateCcw className="w-3.5 h-3.5" />
-          <span>Standaard Herstellen</span>
+          <span>{t('showcaseResetDefaults')}</span>
         </button>
       </div>
 
@@ -156,7 +158,7 @@ export const ShowcaseOptionsTab: React.FC<ShowcaseOptionsTabProps> = ({
             className="px-3.5 py-2 rounded-xl text-xs font-bold text-accent-600 dark:text-accent-400 hover:bg-accent-50 dark:hover:bg-accent-950/50 transition inline-flex items-center space-x-1 shrink-0 border border-dashed border-accent-300 dark:border-accent-800"
           >
             <Plus className="w-3.5 h-3.5" />
-            <span>Nieuwe Categorie</span>
+            <span>{t('showcaseNewCategory')}</span>
           </button>
         ) : (
           <div className="flex items-center space-x-1.5 shrink-0">
@@ -166,7 +168,7 @@ export const ShowcaseOptionsTab: React.FC<ShowcaseOptionsTabProps> = ({
               value={newCategoryName}
               onChange={(e) => setNewCategoryName(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleAddCategory()}
-              placeholder="Naam categorie..."
+              placeholder={t('showcaseCategoryNamePlaceholder')}
               className="h-8 px-3 text-xs rounded-xl bg-white dark:bg-slate-800 border border-accent-500 text-slate-900 dark:text-white outline-none w-36 shadow-xs"
             />
             <button
@@ -174,7 +176,7 @@ export const ShowcaseOptionsTab: React.FC<ShowcaseOptionsTabProps> = ({
               onClick={handleAddCategory}
               className="h-8 px-3 bg-accent-600 hover:bg-accent-700 text-white rounded-xl text-xs font-bold shadow-xs transition"
             >
-              Toevoegen
+              {t('showcaseAdd')}
             </button>
             <button
               type="button"
@@ -197,7 +199,9 @@ export const ShowcaseOptionsTab: React.FC<ShowcaseOptionsTabProps> = ({
                 {currentCategory.category}
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                {currentCategory.items.length === 1 ? '1 actieve optie' : `${currentCategory.items.length} actieve opties`} in deze categorie
+                {currentCategory.items.length === 1
+                  ? t('showcaseCategoryCountOne')
+                  : t('showcaseCategoryCountMany', { count: currentCategory.items.length })}
               </p>
             </div>
 
@@ -205,10 +209,10 @@ export const ShowcaseOptionsTab: React.FC<ShowcaseOptionsTabProps> = ({
               type="button"
               onClick={() => handleDeleteCategory(activeIdx)}
               className="text-xs text-slate-400 hover:text-red-500 px-2.5 py-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/40 transition inline-flex items-center space-x-1"
-              title="Verwijder deze gehele categorie"
+              title={t('showcaseDeleteCategoryTitle')}
             >
               <Trash2 className="w-3.5 h-3.5" />
-              <span>Categorie Wissen</span>
+              <span>{t('showcaseDeleteCategory')}</span>
             </button>
           </div>
 
@@ -231,7 +235,7 @@ export const ShowcaseOptionsTab: React.FC<ShowcaseOptionsTabProps> = ({
                     type="button"
                     onClick={() => handleRemoveItem(itemIdx)}
                     className="text-slate-400 hover:text-red-500 p-1 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/50 transition shrink-0 ml-1"
-                    title="Optie verwijderen"
+                    title={t('showcaseRemoveOption')}
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -241,7 +245,7 @@ export const ShowcaseOptionsTab: React.FC<ShowcaseOptionsTabProps> = ({
 
             {currentCategory.items.length === 0 && (
               <div className="text-center py-8 text-xs text-slate-400 italic bg-slate-50/50 dark:bg-slate-900/50 rounded-xl border border-dashed border-slate-200 dark:border-slate-800">
-                Nog geen opties aanwezig in deze categorie. Voeg er hieronder direct een toe!
+                {t('showcaseCategoryEmpty')}
               </div>
             )}
           </div>
@@ -253,7 +257,7 @@ export const ShowcaseOptionsTab: React.FC<ShowcaseOptionsTabProps> = ({
               value={newInputText}
               onChange={(e) => setNewInputText(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleAddItem()}
-              placeholder={`Nieuwe optie typen voor ${currentCategory.category}...`}
+              placeholder={t('showcaseNewOptionPlaceholder', { category: currentCategory.category })}
               className="flex-1 h-10 px-3.5 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white outline-none focus:border-accent-500 transition shadow-2xs"
             />
             <button
@@ -263,7 +267,7 @@ export const ShowcaseOptionsTab: React.FC<ShowcaseOptionsTabProps> = ({
               className="h-10 px-4 bg-accent-600 hover:bg-accent-700 disabled:opacity-40 text-white rounded-xl text-xs font-bold inline-flex items-center space-x-1.5 transition shadow-xs shrink-0"
             >
               <Plus className="w-4 h-4" />
-              <span>Toevoegen</span>
+              <span>{t('showcaseAdd')}</span>
             </button>
           </div>
 
@@ -272,7 +276,7 @@ export const ShowcaseOptionsTab: React.FC<ShowcaseOptionsTabProps> = ({
             <div className="bg-slate-50/80 dark:bg-slate-950/40 rounded-xl p-3.5 border border-dashed border-slate-200 dark:border-slate-800 space-y-2">
               <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider flex items-center space-x-1.5">
                 <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                <span>Aanbevolen toevoegingen (klik om direct toe te voegen):</span>
+                <span>{t('showcaseSuggestionsTitle')}</span>
               </span>
               <div className="flex flex-wrap gap-1.5 pt-0.5">
                 {suggestions.map((sug, sIdx) => (
@@ -281,7 +285,7 @@ export const ShowcaseOptionsTab: React.FC<ShowcaseOptionsTabProps> = ({
                     type="button"
                     onClick={() => handleAddSuggestion(sug)}
                     className="px-2.5 py-1 rounded-lg text-xs font-medium bg-white dark:bg-slate-850 hover:bg-accent-50 hover:text-accent-600 dark:hover:bg-accent-950 dark:hover:text-accent-300 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 transition shadow-2xs inline-flex items-center space-x-1"
-                    title={`Voeg "${sug}" toe`}
+                    title={t('showcaseAddSuggestion', { option: sug })}
                   >
                     <Plus className="w-3 h-3 text-accent-500 shrink-0" />
                     <span>{sug}</span>

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { apiFetch } from '../../api/client.js';
-import { ShowcaseOptionGroup } from './showcaseConstants.js';
+import { useLanguage } from '../../context/LanguageContext.js';
+import { ShowcaseOptionGroup, ShowcasePhotoCategory } from './showcaseConstants.js';
 
 interface UseShowcaseManagerProps {
   vehicleId: string;
@@ -9,6 +10,7 @@ interface UseShowcaseManagerProps {
 }
 
 export function useShowcaseManager({ vehicleId, isOpen, onVehicleUpdated }: UseShowcaseManagerProps) {
+  const { t } = useLanguage();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [saveSuccess, setSaveSuccess] = useState(false);
@@ -34,7 +36,7 @@ export function useShowcaseManager({ vehicleId, isOpen, onVehicleUpdated }: UseS
 
   // Photos state
   const [photos, setPhotos] = useState<any[]>([]);
-  const [uploadCategory, setUploadCategory] = useState<'exterieur' | 'interieur' | 'details' | 'gebruikssporen'>('exterieur');
+  const [uploadCategory, setUploadCategory] = useState<ShowcasePhotoCategory>('exterieur');
   const [uploading, setUploading] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
 
@@ -71,7 +73,7 @@ export function useShowcaseManager({ vehicleId, isOpen, onVehicleUpdated }: UseS
       setOptionsList(Array.isArray(sc.options_list) ? sc.options_list : []);
       setPhotos(photosRes.photos || []);
     } catch (err: any) {
-      setError(err?.message || 'Fout bij het laden van showcase gegevens');
+      setError(err?.message || t('showcaseLoadFailed'));
     } finally {
       setLoading(false);
     }
@@ -112,7 +114,7 @@ export function useShowcaseManager({ vehicleId, isOpen, onVehicleUpdated }: UseS
       window.dispatchEvent(new CustomEvent('showcase:changed'));
       window.dispatchEvent(new CustomEvent('vehicle:refresh'));
     } catch (err: any) {
-      setError(err?.message || 'Opslaan mislukt');
+      setError(err?.message || t('showcaseSaveFailed'));
     } finally {
       setLoading(false);
     }
@@ -133,7 +135,7 @@ export function useShowcaseManager({ vehicleId, isOpen, onVehicleUpdated }: UseS
       window.dispatchEvent(new CustomEvent('showcase:changed'));
       window.dispatchEvent(new CustomEvent('vehicle:refresh'));
     } catch (err: any) {
-      setError(err?.message || 'Status wijzigen mislukt');
+      setError(err?.message || t('showcaseToggleFailed'));
     } finally {
       setTogglingActive(false);
     }
@@ -156,7 +158,7 @@ export function useShowcaseManager({ vehicleId, isOpen, onVehicleUpdated }: UseS
       setPhotos(updated.photos || []);
       if (onVehicleUpdated) onVehicleUpdated();
     } catch (err: any) {
-      setError(err?.message || 'Fout bij het uploaden van foto\'s');
+      setError(err?.message || t('showcaseUploadFailed'));
     } finally {
       setUploading(false);
       e.target.value = '';
@@ -173,18 +175,18 @@ export function useShowcaseManager({ vehicleId, isOpen, onVehicleUpdated }: UseS
       setPhotos(updated.photos || []);
       if (onVehicleUpdated) onVehicleUpdated();
     } catch (err: any) {
-      setError(err?.message || 'Hoofdfoto instellen mislukt');
+      setError(err?.message || t('showcaseSetPrimaryFailed'));
     }
   };
 
   const handleDeletePhoto = async (photoId: string) => {
-    if (!confirm('Weet je zeker dat je deze foto wilt verwijderen?')) return;
+    if (!confirm(t('showcaseDeletePhotoConfirm'))) return;
     try {
       await apiFetch(`/api/vehicles/${vehicleId}/photos/${photoId}`, { method: 'DELETE' });
       setPhotos((prev) => prev.filter((p) => p.id !== photoId));
       if (onVehicleUpdated) onVehicleUpdated();
     } catch (err: any) {
-      setError(err?.message || 'Foto verwijderen mislukt');
+      setError(err?.message || t('showcaseDeletePhotoFailed'));
     }
   };
 

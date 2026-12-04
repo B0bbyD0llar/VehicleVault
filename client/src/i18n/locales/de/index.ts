@@ -11,6 +11,7 @@ import { documents } from './documents.js';
 import { auth } from './auth.js';
 import { dashboard } from './dashboard.js';
 import { expenses } from './expenses.js';
+import { showcase } from './showcase.js';
 
 export const de = {
   ...common,
@@ -26,4 +27,5 @@ export const de = {
   ...auth,
   ...dashboard,
   ...expenses,
+  ...showcase,
 };

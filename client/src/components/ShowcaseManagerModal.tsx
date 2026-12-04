@@ -31,7 +31,7 @@ export const ShowcaseManagerModal: React.FC<ShowcaseManagerModalProps> = ({
   onClose,
   onVehicleUpdated,
 }) => {
-  const { lang } = useLanguage();
+  const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState<'link' | 'photos' | 'options' | 'content'>('link');
 
   const mgr = useShowcaseManager({ vehicleId, isOpen, onVehicleUpdated });
@@ -52,14 +52,14 @@ export const ShowcaseManagerModal: React.FC<ShowcaseManagerModalProps> = ({
             <div>
               <div className="flex items-center space-x-2">
                 <h2 className="text-base font-black text-slate-900 dark:text-white leading-tight">
-                  {lang === 'nl' ? 'Verkooppagina & Showcase Dossier' : 'Sales Showcase & Vehicle Dossier'}
+                  {t('showcaseModalTitle')}
                 </h2>
                 <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-accent-50 text-accent-700 dark:bg-accent-950/60 dark:text-accent-300 border border-accent-200/70 dark:border-accent-800">
                   v2.0
                 </span>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                {vehicleName} • {lang === 'nl' ? 'Beheer openbare pagina, opties, foto\'s en ZIP export' : 'Manage showcase, options, photos, and ZIP export'}
+                {vehicleName} • {t('showcaseModalSubtitle')}
               </p>
             </div>
           </div>
@@ -67,7 +67,7 @@ export const ShowcaseManagerModal: React.FC<ShowcaseManagerModalProps> = ({
           <button
             onClick={onClose}
             className="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition shrink-0"
-            title={lang === 'nl' ? 'Sluiten' : 'Close'}
+            title={t('close')}
           >
             <X className="w-5 h-5" />
           </button>
@@ -85,7 +85,7 @@ export const ShowcaseManagerModal: React.FC<ShowcaseManagerModalProps> = ({
             }`}
           >
             <LinkIcon className="w-3.5 h-3.5" />
-            <span>{lang === 'nl' ? 'Link & Verkoop' : 'Public Link'}</span>
+            <span>{t('showcaseTabLink')}</span>
           </button>
 
           <button
@@ -98,7 +98,7 @@ export const ShowcaseManagerModal: React.FC<ShowcaseManagerModalProps> = ({
             }`}
           >
             <ListChecks className="w-3.5 h-3.5" />
-            <span>{lang === 'nl' ? `Opties & Accessoires (${totalOptionsCount})` : `Options (${totalOptionsCount})`}</span>
+            <span>{t('showcaseTabOptions', { count: totalOptionsCount })}</span>
           </button>
 
           <button
@@ -111,7 +111,7 @@ export const ShowcaseManagerModal: React.FC<ShowcaseManagerModalProps> = ({
             }`}
           >
             <Camera className="w-3.5 h-3.5" />
-            <span>{lang === 'nl' ? `Foto's (${mgr.photos.length})` : `Photos (${mgr.photos.length})`}</span>
+            <span>{t('showcaseTabPhotos', { count: mgr.photos.length })}</span>
           </button>
 
           <button
@@ -124,7 +124,7 @@ export const ShowcaseManagerModal: React.FC<ShowcaseManagerModalProps> = ({
             }`}
           >
             <ShieldCheck className="w-3.5 h-3.5" />
-            <span>{lang === 'nl' ? 'Tekst & Historie' : 'Text & History'}</span>
+            <span>{t('showcaseTabContent')}</span>
           </button>
         </div>
 
@@ -140,7 +140,7 @@ export const ShowcaseManagerModal: React.FC<ShowcaseManagerModalProps> = ({
           {mgr.saveSuccess && (
             <div className="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-900/60 text-xs text-emerald-600 dark:text-emerald-400 flex items-center space-x-2">
               <Check className="w-4 h-4 shrink-0" />
-              <span>Instellingen en opties succesvol opgeslagen!</span>
+              <span>{t('showcaseSaveSuccess')}</span>
             </div>
           )}
 
@@ -199,29 +199,29 @@ export const ShowcaseManagerModal: React.FC<ShowcaseManagerModalProps> = ({
             <div className="space-y-4">
               <div>
                 <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1.5">
-                  Paginatitel
+                  {t('showcasePageTitle')}
                 </label>
                 <input
                   type="text"
                   value={mgr.title}
                   onChange={(e) => mgr.setTitle(e.target.value)}
-                  placeholder="Merk, model en uitvoering"
+                  placeholder={t('showcasePageTitlePlaceholder')}
                   className="w-full h-10 bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 text-xs text-slate-900 dark:text-white font-bold focus:outline-none focus:ring-2 focus:ring-accent-500/20 focus:border-accent-500 transition"
                 />
               </div>
 
               <div>
                 <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1.5">
-                  Herkomst (Registratie)
+                  {t('showcaseOriginLabel')}
                 </label>
                 <select
                   value={mgr.herkomstOverride}
                   onChange={(e) => mgr.setHerkomstOverride(e.target.value)}
                   className="w-full h-10 bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 text-xs text-slate-900 dark:text-white font-medium focus:outline-none focus:ring-2 focus:ring-accent-500/20 focus:border-accent-500 transition"
                 >
-                  <option value="">Automatisch bepalen (via RDW)</option>
-                  <option value="nl">Origineel Nederlands</option>
-                  <option value="import">Geïmporteerd (in NL geregistreerd)</option>
+                  <option value="">{t('showcaseOriginAuto')}</option>
+                  <option value="nl">{t('showcaseOriginNl')}</option>
+                  <option value="import">{t('showcaseOriginImport')}</option>
                 </select>
               </div>
 
@@ -229,10 +229,10 @@ export const ShowcaseManagerModal: React.FC<ShowcaseManagerModalProps> = ({
                 <label className="flex items-center justify-between cursor-pointer">
                   <div>
                     <span className="text-xs font-bold text-slate-800 dark:text-slate-100 block">
-                      Fabrieks- / Verlengde Garantie tonen
+                      {t('showcaseWarrantyToggle')}
                     </span>
                     <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                      Toont een opvallende garantiebadge bovenaan de verkooppagina en in de PDF
+                      {t('showcaseWarrantyHint')}
                     </span>
                   </div>
                   <input
@@ -247,7 +247,7 @@ export const ShowcaseManagerModal: React.FC<ShowcaseManagerModalProps> = ({
                     type="text"
                     value={mgr.warrantyText}
                     onChange={(e) => mgr.setWarrantyText(e.target.value)}
-                    placeholder="bijv. Verlengde Kia fabrieksgarantie t/m 2030"
+                    placeholder={t('showcaseWarrantyPlaceholder')}
                     className="w-full h-10 bg-white dark:bg-slate-800/90 border border-emerald-300 dark:border-emerald-800 rounded-xl px-3.5 text-xs text-slate-900 dark:text-white font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition"
                   />
                 )}
@@ -255,26 +255,26 @@ export const ShowcaseManagerModal: React.FC<ShowcaseManagerModalProps> = ({
 
               <div>
                 <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1.5">
-                  Korte Samenvatting / Subtitel
+                  {t('showcaseSubtitleLabel')}
                 </label>
                 <textarea
                   rows={2}
                   value={mgr.subtitle}
                   onChange={(e) => mgr.setSubtitle(e.target.value)}
-                  placeholder="Korte pakkende omschrijving van de staat en uitvoering van de auto..."
+                  placeholder={t('showcaseSubtitlePlaceholder')}
                   className="w-full bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 rounded-xl p-3.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-accent-500/20 focus:border-accent-500 transition"
                 />
               </div>
 
               <div>
                 <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1.5">
-                  Eerlijke Transparantie & Gebruikssporen (Bouwt vertrouwen op bij kopers)
+                  {t('showcaseTransparencyLabel')}
                 </label>
                 <textarea
                   rows={5}
                   value={mgr.transparencyNotes}
                   onChange={(e) => mgr.setTransparencyNotes(e.target.value)}
-                  placeholder="Vermeld hier eerlijk eventuele lichte gebruikerssporen, de staat van onderhoud en dat facturen ter inzage liggen..."
+                  placeholder={t('showcaseTransparencyPlaceholder')}
                   className="w-full bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 rounded-xl p-3.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-accent-500/20 focus:border-accent-500 transition"
                 />
               </div>
@@ -291,7 +291,7 @@ export const ShowcaseManagerModal: React.FC<ShowcaseManagerModalProps> = ({
               rel="noopener noreferrer"
               className="text-xs font-bold text-accent-600 hover:text-accent-700 dark:text-accent-400 inline-flex items-center space-x-1.5 hover:underline"
             >
-              <span>Live Verkooppagina Openen</span>
+              <span>{t('showcaseOpenLive')}</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>
@@ -302,7 +302,7 @@ export const ShowcaseManagerModal: React.FC<ShowcaseManagerModalProps> = ({
               onClick={onClose}
               className="h-10 px-4 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-xl text-xs font-bold transition"
             >
-              Sluiten
+              {t('close')}
             </button>
             <button
               type="button"
@@ -311,11 +311,11 @@ export const ShowcaseManagerModal: React.FC<ShowcaseManagerModalProps> = ({
               className="h-10 px-5 bg-accent-600 hover:bg-accent-700 text-white rounded-xl text-xs font-bold transition shadow-xs flex items-center space-x-2"
             >
               {mgr.loading ? (
-                <span>Opslaan...</span>
+                <span>{t('saving')}</span>
               ) : (
                 <>
                   <Check className="w-4 h-4 stroke-[2.5]" />
-                  <span>Wijzigingen Opslaan</span>
+                  <span>{t('saveChanges')}</span>
                 </>
               )}
             </button>
