@@ -100,4 +100,14 @@ export const common: Record<keyof typeof nl, string> = {
   profileCopySensorYaml: 'Copy Sensor YAML',
   profileOdoYamlTitle: '2. Sync Odometer (REST Command YAML)',
   profileCopyCommandYaml: 'Copy Command YAML',
+
+  // Relative time (utils/format.ts)
+  relativeNever: 'Never',
+  relativeUnknown: 'Unknown',
+  relativeJustNow: 'Just now',
+  relativeMinutesAgo: '{count}m ago',
+  relativeHoursAgo: '{count}h ago',
+  relativeDaysAgo: '{count}d ago',
+  relativeMonthsAgo: '{count} mo ago',
+  relativeYearsAgo: '{count} yr ago',
 };
