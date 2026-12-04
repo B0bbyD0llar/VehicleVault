@@ -327,4 +327,7 @@ export const settings: Record<keyof typeof nl, string> = {
   uiDesignPrecisionDesc: 'Klare 1px-Linien, straffe Ecken, keine Schatten und Tabellenziffern.',
   uiDesignActiveBadge: 'Aktiv',
   uiDesignSaveFailed: 'Oberflächenstil konnte nicht gespeichert werden',
+  navLayoutTitle: 'Navigationslayout (Desktop)',
+  navLayoutSidebar: 'Seitenleiste (Standard)',
+  navLayoutTopbar: 'Obere Navigationsleiste',
 };

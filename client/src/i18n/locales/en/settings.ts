@@ -327,4 +327,7 @@ export const settings: Record<keyof typeof nl, string> = {
   uiDesignPrecisionDesc: 'Crisp 1px hairlines, tighter corners, zero shadows, and tabular numerals.',
   uiDesignActiveBadge: 'Active',
   uiDesignSaveFailed: 'Failed to save interface style',
+  navLayoutTitle: 'Navigation Layout (Desktop)',
+  navLayoutSidebar: 'Sidebar (Default)',
+  navLayoutTopbar: 'Top Navigation Bar',
 };

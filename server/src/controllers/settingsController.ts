@@ -293,7 +293,9 @@ export class SettingsController {
     try {
       const raw = getSystemSetting('ui_design');
       const uiDesign = raw === 'precision' ? 'precision' : 'classic';
-      res.json({ uiDesign });
+      const rawNav = getSystemSetting('nav_layout');
+      const navLayout = rawNav === 'topbar' ? 'topbar' : 'sidebar';
+      res.json({ uiDesign, navLayout });
     } catch (err: any) {
       res.status(500).json({ error: err?.message || 'Fout bij ophalen van UI-stijl' });
     }
@@ -305,13 +307,29 @@ export class SettingsController {
       return;
     }
     try {
-      const { uiDesign } = req.body || {};
-      if (uiDesign !== 'classic' && uiDesign !== 'precision') {
-        res.status(400).json({ error: 'Ongeldige UI-stijl (classic of precision verwacht)' });
+      const { uiDesign, navLayout } = req.body || {};
+      if (uiDesign !== undefined) {
+        if (uiDesign !== 'classic' && uiDesign !== 'precision') {
+          res.status(400).json({ error: 'Ongeldige UI-stijl (classic of precision verwacht)' });
+          return;
+        }
+        setSystemSetting('ui_design', uiDesign);
+      }
+      if (navLayout !== undefined) {
+        if (navLayout !== 'sidebar' && navLayout !== 'topbar') {
+          res.status(400).json({ error: 'Ongeldige navigatie-indeling (sidebar of topbar verwacht)' });
+          return;
+        }
+        setSystemSetting('nav_layout', navLayout);
+      }
+      if (uiDesign === undefined && navLayout === undefined) {
+        res.status(400).json({ error: 'uiDesign of navLayout is verplicht' });
         return;
       }
-      setSystemSetting('ui_design', uiDesign);
-      res.json({ success: true, uiDesign });
+
+      const currentDesign = getSystemSetting('ui_design') === 'precision' ? 'precision' : 'classic';
+      const currentNav = getSystemSetting('nav_layout') === 'topbar' ? 'topbar' : 'sidebar';
+      res.json({ success: true, uiDesign: currentDesign, navLayout: currentNav });
     } catch (err: any) {
       res.status(500).json({ error: err?.message || 'Fout bij opslaan van UI-stijl' });
     }

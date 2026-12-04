@@ -325,4 +325,7 @@ export const settings = {
   uiDesignPrecisionDesc: 'Strakke 1px haarlijnen, scherpe hoeken, nul schaduwen en tabular-nums.',
   uiDesignActiveBadge: 'Actief',
   uiDesignSaveFailed: 'Fout bij opslaan van interface-stijl',
+  navLayoutTitle: 'Navigatie-indeling (Desktop)',
+  navLayoutSidebar: 'Zijbalk (Standaard)',
+  navLayoutTopbar: 'Topnavigatie (Bovenbalk)',
 };

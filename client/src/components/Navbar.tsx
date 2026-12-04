@@ -35,7 +35,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onSelectVehicle,
 }) => {
   const { user, logout, authDisabled } = useAuth();
-  const { setTheme, isDark } = useTheme();
+  const { setTheme, isDark, navLayout } = useTheme();
   const { t } = useLanguage();
 
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -62,8 +62,8 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header className="h-14 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/90 backdrop-blur flex items-center sticky top-0 z-40 transition-colors shadow-xs shrink-0">
-      {/* Left Brand Column: Exactly w-60 (240px) on desktop to align pixel-perfect with Sidebar border */}
-      <div className="w-60 shrink-0 h-full hidden md:flex items-center px-4 border-r border-slate-200 dark:border-slate-800">
+      {/* Left Brand Column */}
+      <div className={`${navLayout === 'sidebar' ? 'w-60 border-r border-slate-200 dark:border-slate-800' : 'pr-2'} shrink-0 h-full hidden md:flex items-center px-4`}>
         <NavLink to="/" className="flex items-center space-x-2.5 group">
           <img
             src="/icon-192.png"

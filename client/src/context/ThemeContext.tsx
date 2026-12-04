@@ -4,6 +4,7 @@ import type { TranslationKey } from '../i18n/translations.js';
 export type Theme = 'dark' | 'light' | 'system';
 export type AccentColor = 'indigo' | 'sky' | 'emerald' | 'amber' | 'rose' | 'violet';
 export type UiDesign = 'classic' | 'precision';
+export type NavLayout = 'sidebar' | 'topbar';
 
 export interface AccentColorOption {
   id: AccentColor;
@@ -40,6 +41,8 @@ interface ThemeContextType {
   setAccentColor: (color: AccentColor) => void;
   uiDesign: UiDesign;
   setUiDesign: (design: UiDesign) => void;
+  navLayout: NavLayout;
+  setNavLayout: (layout: NavLayout) => void;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
@@ -64,6 +67,11 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [uiDesign, setUiDesignState] = useState<UiDesign>(() => {
     const saved = localStorage.getItem('vv_ui_design') as UiDesign;
     return saved === 'precision' ? 'precision' : 'classic';
+  });
+
+  const [navLayout, setNavLayoutState] = useState<NavLayout>(() => {
+    const saved = localStorage.getItem('vv_nav_layout') as NavLayout;
+    return saved === 'topbar' ? 'topbar' : 'sidebar';
   });
 
   const [isDark, setIsDark] = useState<boolean>(true);
@@ -110,11 +118,18 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, [uiDesign]);
 
   useEffect(() => {
+    localStorage.setItem('vv_nav_layout', navLayout);
+  }, [navLayout]);
+
+  useEffect(() => {
     fetch('/api/settings/ui-design')
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (data?.uiDesign === 'precision' || data?.uiDesign === 'classic') {
           setUiDesignState(data.uiDesign);
+        }
+        if (data?.navLayout === 'topbar' || data?.navLayout === 'sidebar') {
+          setNavLayoutState(data.navLayout);
         }
       })
       .catch(() => {});
@@ -132,8 +147,12 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setUiDesignState(design);
   };
 
+  const setNavLayout = (layout: NavLayout) => {
+    setNavLayoutState(layout);
+  };
+
   return (
-    <ThemeContext.Provider value={{ theme, setTheme, isDark, accentColor, setAccentColor, uiDesign, setUiDesign }}>
+    <ThemeContext.Provider value={{ theme, setTheme, isDark, accentColor, setAccentColor, uiDesign, setUiDesign, navLayout, setNavLayout }}>
       {children}
     </ThemeContext.Provider>
   );

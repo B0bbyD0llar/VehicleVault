@@ -108,4 +108,5 @@ export const common = {
   relativeDaysAgo: '{count}d geleden',
   relativeMonthsAgo: '{count} mnd geleden',
   relativeYearsAgo: '{count} jr geleden',
+  navMore: 'Meer',
 };

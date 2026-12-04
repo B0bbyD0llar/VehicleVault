@@ -110,4 +110,5 @@ export const common: Record<keyof typeof nl, string> = {
   relativeDaysAgo: 'vor {count} T.',
   relativeMonthsAgo: 'vor {count} Mon.',
   relativeYearsAgo: 'vor {count} J.',
+  navMore: 'Mehr',
 };

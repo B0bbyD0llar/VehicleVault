@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Outlet, NavLink } from 'react-router-dom';
 import { Navbar } from './Navbar.js';
 import { Sidebar } from './Sidebar.js';
+import { TopNavBar } from './TopNavBar.js';
 import { Vehicle } from '../types/index.js';
 import { apiFetch } from '../api/client.js';
 import {
@@ -22,11 +23,13 @@ import { GuestTrialBanner } from './auth/GuestTrialBanner.js';
 import { useAuth } from '../context/AuthContext.js';
 import { useModules } from '../context/ModuleContext.js';
 import { useLanguage } from '../context/LanguageContext.js';
+import { useTheme } from '../context/ThemeContext.js';
 
 export const Layout: React.FC = () => {
   const { user } = useAuth();
   const { isModuleEnabled } = useModules();
   const { t } = useLanguage();
+  const { navLayout } = useTheme();
   const isDriver = user?.role === 'driver';
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [selectedVehicleId, setSelectedVehicleId] = useState<string | null>(null);
@@ -83,11 +86,12 @@ export const Layout: React.FC = () => {
         selectedVehicleId={selectedVehicleId}
         onSelectVehicle={handleSelectVehicle}
       />
+      {navLayout === 'topbar' && <TopNavBar />}
       <OfflineBanner />
       <GuestTrialBanner />
 
       <div className="flex-1 flex overflow-hidden min-h-0">
-        <Sidebar />
+        {navLayout === 'sidebar' && <Sidebar />}
         <main className="flex-1 overflow-y-auto p-4 md:p-6 pb-20 md:pb-6">
           <Outlet context={{ vehicles, selectedVehicle, selectedVehicleId, refreshVehicles: fetchVehicles }} />
         </main>

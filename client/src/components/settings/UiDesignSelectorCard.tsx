@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import { LayoutGrid, CheckCircle2 } from 'lucide-react';
-import { useTheme, UiDesign } from '../../context/ThemeContext.js';
+import { LayoutGrid, CheckCircle2, PanelLeft, PanelTop } from 'lucide-react';
+import { useTheme, UiDesign, NavLayout } from '../../context/ThemeContext.js';
 import { useLanguage } from '../../context/LanguageContext.js';
 import { useAuth } from '../../context/AuthContext.js';
 import { apiFetch } from '../../api/client.js';
 
 export const UiDesignSelectorCard: React.FC = () => {
-  const { uiDesign, setUiDesign } = useTheme();
+  const { uiDesign, setUiDesign, navLayout, setNavLayout } = useTheme();
   const { t } = useLanguage();
   const { user } = useAuth();
   const [saving, setSaving] = useState(false);
@@ -25,6 +25,24 @@ export const UiDesignSelectorCard: React.FC = () => {
       });
     } catch (err: any) {
       setUiDesign(prev);
+      alert(err?.message || t('uiDesignSaveFailed'));
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleSelectNav = async (layout: NavLayout) => {
+    if (layout === navLayout || saving) return;
+    const prev = navLayout;
+    setNavLayout(layout);
+    setSaving(true);
+    try {
+      await apiFetch('/api/settings/ui-design', {
+        method: 'PUT',
+        body: JSON.stringify({ navLayout: layout }),
+      });
+    } catch (err: any) {
+      setNavLayout(prev);
       alert(err?.message || t('uiDesignSaveFailed'));
     } finally {
       setSaving(false);
@@ -148,6 +166,42 @@ export const UiDesignSelectorCard: React.FC = () => {
             )}
           </div>
         </button>
+      </div>
+
+      {/* Navigation Layout Option (Sidebar vs Topbar) */}
+      <div className="pt-3 border-t border-slate-200/70 dark:border-slate-800/80 space-y-2">
+        <div className="text-xs font-bold text-slate-900 dark:text-white">
+          {t('navLayoutTitle')}
+        </div>
+        <div className="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            disabled={saving}
+            onClick={() => handleSelectNav('sidebar')}
+            className={`inline-flex items-center justify-center space-x-2 px-3 py-2 rounded-xl text-xs font-semibold border transition ${
+              navLayout === 'sidebar'
+                ? 'bg-white dark:bg-slate-900 border-accent-500 text-accent-600 dark:text-accent-400 ring-2 ring-accent-500/20'
+                : 'bg-white/60 dark:bg-slate-900/40 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+            }`}
+          >
+            <PanelLeft className="w-3.5 h-3.5" />
+            <span>{t('navLayoutSidebar')}</span>
+          </button>
+
+          <button
+            type="button"
+            disabled={saving}
+            onClick={() => handleSelectNav('topbar')}
+            className={`inline-flex items-center justify-center space-x-2 px-3 py-2 rounded-xl text-xs font-semibold border transition ${
+              navLayout === 'topbar'
+                ? 'bg-white dark:bg-slate-900 border-accent-500 text-accent-600 dark:text-accent-400 ring-2 ring-accent-500/20'
+                : 'bg-white/60 dark:bg-slate-900/40 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+            }`}
+          >
+            <PanelTop className="w-3.5 h-3.5" />
+            <span>{t('navLayoutTopbar')}</span>
+          </button>
+        </div>
       </div>
     </div>
   );

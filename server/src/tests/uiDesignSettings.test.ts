@@ -56,13 +56,23 @@ describe('UI Design Admin Setting', () => {
     assert.equal(getRes.getStatus(), 200);
     assert.equal(getRes.getBody().uiDesign, 'precision');
 
-    // Restore classic default
+    // Switch navLayout to topbar and back to sidebar
+    const setTopbar = createMockRes();
+    await SettingsController.updateUiDesign(
+      { user: { role: 'admin' }, body: { navLayout: 'topbar' } } as any,
+      setTopbar.res
+    );
+    assert.equal(setTopbar.getStatus(), 200);
+    assert.equal(setTopbar.getBody().navLayout, 'topbar');
+
+    // Restore classic & sidebar defaults
     const setClassic = createMockRes();
     await SettingsController.updateUiDesign(
-      { user: { role: 'admin' }, body: { uiDesign: 'classic' } } as any,
+      { user: { role: 'admin' }, body: { uiDesign: 'classic', navLayout: 'sidebar' } } as any,
       setClassic.res
     );
     assert.equal(setClassic.getStatus(), 200);
     assert.equal(setClassic.getBody().uiDesign, 'classic');
+    assert.equal(setClassic.getBody().navLayout, 'sidebar');
   });
 });
